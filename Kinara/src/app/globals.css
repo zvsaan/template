@@ -1,0 +1,670 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-*: initial;
+  --font-outfit: Outfit, sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-2xsm: 375px;
+  --breakpoint-xsm: 425px;
+  --breakpoint-3xl: 2000px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --text-title-2xl: 72px;
+  --text-title-2xl--line-height: 90px;
+  --text-title-xl: 60px;
+  --text-title-xl--line-height: 72px;
+  --text-title-lg: 48px;
+  --text-title-lg--line-height: 60px;
+  --text-title-md: 36px;
+  --text-title-md--line-height: 44px;
+  --text-title-sm: 30px;
+  --text-title-sm--line-height: 38px;
+  --text-theme-xl: 20px;
+  --text-theme-xl--line-height: 30px;
+  --text-theme-sm: 14px;
+  --text-theme-sm--line-height: 20px;
+  --text-theme-xs: 12px;
+  --text-theme-xs--line-height: 18px;
+
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #101828;
+
+  /* Brand — merah (ganti nilai ini untuk mengubah warna brand) */
+  --color-brand-25: #fffafa;
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe4e6;
+  --color-brand-200: #fecdd3;
+  --color-brand-300: #fda4af;
+  --color-brand-400: #fb7185;
+  --color-brand-500: #ed1c24;
+  --color-brand-600: #d71920;
+  --color-brand-700: #b51218;
+  --color-brand-800: #8f0f14;
+  --color-brand-900: #6f0b0f;
+  --color-brand-950: #450608;
+
+  /* Accent — merah untuk aksen dan chart */
+  --color-accent-25: #fffafa;
+  --color-accent-50: #fff1f2;
+  --color-accent-100: #ffe4e6;
+  --color-accent-200: #fecdd3;
+  --color-accent-300: #fda4af;
+  --color-accent-400: #ed1c24;
+  --color-accent-500: #d71920;
+  --color-accent-600: #b51218;
+  --color-accent-700: #8f0f14;
+  --color-accent-800: #6f0b0f;
+  --color-accent-900: #450608;
+
+  /* ── Court Teal (#14B8A6) — secondary, charts (dipertahankan) ── */
+  --color-teal-25: #f5fbfb;
+  --color-teal-50: #e9f7f8;
+  --color-teal-100: #d0ecef;
+  --color-teal-200: #a7dce2;
+  --color-teal-300: #78c0c8;
+  --color-teal-400: #54acb7;
+  --color-teal-500: #3faeb8;
+  --color-teal-600: #2f8f99;
+  --color-teal-700: #247c86;
+  --color-teal-800: #1f646d;
+  --color-teal-900: #1d5359;
+
+  /* Legacy blue-light token name; values follow the brand red palette. */
+  --color-blue-light-25: #fffafa;
+  --color-blue-light-50: #fff1f2;
+  --color-blue-light-100: #ffe4e6;
+  --color-blue-light-200: #fecdd3;
+  --color-blue-light-300: #fda4af;
+  --color-blue-light-400: #ed1c24;
+  --color-blue-light-500: #d71920;
+  --color-blue-light-600: #b51218;
+  --color-blue-light-700: #8f0f14;
+  --color-blue-light-800: #6f0b0f;
+  --color-blue-light-900: #450608;
+  --color-blue-light-950: #450608;
+
+  --color-gray-25: #fcfcfd;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-400: #98a2b3;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-800: #1d2939;
+  --color-gray-900: #101828;
+  --color-gray-950: #0c111d;
+  --color-gray-dark: #1a2231;
+
+  --color-orange-25: #fffaf5;
+  --color-orange-50: #fff6ed;
+  --color-orange-100: #ffead5;
+  --color-orange-200: #fddcab;
+  --color-orange-300: #feb273;
+  --color-orange-400: #fd853a;
+  --color-orange-500: #fb6514;
+  --color-orange-600: #ec4a0a;
+  --color-orange-700: #c4320a;
+  --color-orange-800: #9c2a10;
+  --color-orange-900: #7e2410;
+  --color-orange-950: #511c10;
+
+  --color-success-25: #f6fef9;
+  --color-success-50: #ecfdf3;
+  --color-success-100: #d1fadf;
+  --color-success-200: #a6f4c5;
+  --color-success-300: #6ce9a6;
+  --color-success-400: #32d583;
+  --color-success-500: #12b76a;
+  --color-success-600: #039855;
+  --color-success-700: #027a48;
+  --color-success-800: #05603a;
+  --color-success-900: #054f31;
+  --color-success-950: #053321;
+
+  --color-error-25: #fffbfa;
+  --color-error-50: #fef3f2;
+  --color-error-100: #fee4e2;
+  --color-error-200: #fecdca;
+  --color-error-300: #fda29b;
+  --color-error-400: #f97066;
+  --color-error-500: #f04438;
+  --color-error-600: #d92d20;
+  --color-error-700: #b42318;
+  --color-error-800: #912018;
+  --color-error-900: #7a271a;
+  --color-error-950: #55160c;
+
+  --color-warning-25: #fffcf5;
+  --color-warning-50: #fffaeb;
+  --color-warning-100: #fef0c7;
+  --color-warning-200: #fedf89;
+  --color-warning-300: #fec84b;
+  --color-warning-400: #fdb022;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+  --color-warning-800: #93370d;
+  --color-warning-900: #7a2e0e;
+  --color-warning-950: #4e1d09;
+
+  --color-theme-pink-500: #ee46bc;
+
+  --color-theme-purple-500: #7a5af8;
+
+  --shadow-theme-md:
+    0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+    0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-theme-lg:
+    0px 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-theme-sm:
+    0px 1px 3px 0px rgba(16, 24, 40, 0.1),
+    0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-theme-xl:
+    0px 20px 24px -4px rgba(16, 24, 40, 0.08),
+    0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --shadow-datepicker: -5px 0 0 #262d3c, 5px 0 0 #262d3c;
+  --shadow-focus-ring: 0px 0px 0px 4px rgba(237, 28, 36, 0.18);
+  --shadow-slider-navigation:
+    0px 1px 2px 0px rgba(16, 24, 40, 0.1), 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+  --shadow-tooltip:
+    0px 4px 6px -2px rgba(16, 24, 40, 0.05),
+    -8px 0px 20px 8px rgba(16, 24, 40, 0.05);
+
+  --drop-shadow-4xl:
+    0 35px 35px rgba(0, 0, 0, 0.25), 0 45px 65px rgba(0, 0, 0, 0.15);
+
+  --z-index-1: 1;
+  --z-index-9: 9;
+  --z-index-99: 99;
+  --z-index-999: 999;
+  --z-index-9999: 9999;
+  --z-index-99999: 99999;
+  --z-index-999999: 999999;
+}
+
+/*
+ * ═══════════════════════════════════════════════════════════
+ * DESIGN TOKENS
+ * Semantic color system untuk seluruh aplikasi.
+ * Design tokens template
+ * Primary = Merah, Emerald = Hijau (fitness accent)
+ * ═══════════════════════════════════════════════════════════
+ */
+:root {
+  /* ── Primary (Logo Red) — CTA, active, link, brand utama ── */
+  --color-primary: #ed1c24;
+  --color-primary-hover: #d71920;
+  --color-primary-light: #fff1f2;
+  --color-primary-text: #ffffff;
+
+  /* ── Secondary (Red) — actions sekunder, charts ── */
+  --color-secondary: #d71920;
+  --color-secondary-hover: #b51218;
+  --color-secondary-light: #ffe4e6;
+
+  /* ── Tertiary — Caption, helper, placeholder ── */
+  --color-tertiary: #64748b;
+  --color-tertiary-light: #f8fafc;
+
+  /* ── Accent (Red) — Highlight, CTA, motif ── */
+  --color-accent: #ed1c24;
+  --color-accent-hover: #d71920;
+  --color-accent-light: #fff1f2;
+
+  /* ── Disabled ── */
+  --color-disabled: #cbd5e1;
+  --color-disabled-bg: #f1f5f9;
+  --color-disabled-text: #94a3b8;
+
+  /* ── Emerald (Hijau) — Success, fitness, growth ── */
+  --color-emerald: #10b981;
+  --color-emerald-hover: #059669;
+  --color-emerald-light: #d1fae5;
+  --color-emerald-dark: #064e3b;
+
+  /* ── Surface & Background ── */
+  --surface-bg: #f7fafa;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-popover: #ffffff;
+  --surface-muted: #f1f5f9;
+
+  /* ── Text ── */
+  --text-heading: #0f172a;
+  --text-body: #334155;
+  --text-caption: #64748b;
+  --text-muted: #94a3b8;
+
+  /* ── Border ── */
+  --border-default: #dde7e8;
+  --border-light: #edf4f5;
+  --border-strong: #bfd2d5;
+
+  /* ── Focus ── */
+  --focus-ring: 0px 0px 0px 4px rgba(237, 28, 36, 0.18);
+
+  /* ── Glow (light mode) — halus & subtle ── */
+  --glow-primary: 0 0 16px rgba(237, 28, 36, 0.28);
+  --glow-primary-lg: 0 0 28px rgba(237, 28, 36, 0.34);
+  --glow-accent: 0 0 16px rgba(237, 28, 36, 0.28);
+  --glow-emerald: 0 0 16px rgba(47, 143, 153, 0.3);
+  --glow-error: 0 0 16px rgba(239, 68, 68, 0.25);
+  --glow-warning: 0 0 16px rgba(245, 158, 11, 0.28);
+
+  /* ── Palette-derived step fallbacks ──
+   * Derived from --color-primary via color-mix so they recolor automatically
+   * when ThemeContext.applyPalette() swaps the primary at runtime. No hardcoded
+   * hexes — purely relative to the active palette. */
+  --color-primary-50: color-mix(in srgb, var(--color-primary) 8%, #ffffff);
+  --color-primary-600: color-mix(in srgb, var(--color-primary) 88%, #000000);
+}
+
+.dark {
+  /* ── Primary (Logo Red) ── */
+  --color-primary: #fb7185;
+  --color-primary-hover: #fda4af;
+  --color-primary-light: rgba(237, 28, 36, 0.18);
+  --color-primary-text: #ffffff;
+
+  /* ── Secondary (Red) ── */
+  --color-secondary: #f0444b;
+  --color-secondary-hover: #f56b71;
+  --color-secondary-light: rgba(99, 117, 255, 0.16);
+
+  /* ── Tertiary ── */
+  --color-tertiary: #94a3b8;
+  --color-tertiary-light: #1e293b;
+
+  /* ── Accent (Red) ── */
+  --color-accent: #ed1c24;
+  --color-accent-hover: #7dd3fc;
+  --color-accent-light: rgba(237, 28, 36, 0.16);
+
+  /* ── Disabled ── */
+  --color-disabled: #334155;
+  --color-disabled-bg: #1e293b;
+  --color-disabled-text: #475569;
+
+  /* ── Emerald (Hijau) ── */
+  --color-emerald: #34d399;
+  --color-emerald-hover: #6ee7b7;
+  --color-emerald-light: rgba(16, 185, 129, 0.12);
+  --color-emerald-dark: #a7f3d0;
+
+  /* ── Surface & Background ── */
+  --surface-bg: #0b1120;
+  --surface-card: #1e293b;
+  --surface-elevated: #1e293b;
+  --surface-popover: #263548;
+  --surface-muted: #0f172a;
+
+  /* ── Text ── */
+  --text-heading: #f1f5f9;
+  --text-body: #cbd5e1;
+  --text-caption: #94a3b8;
+  --text-muted: #475569;
+
+  /* ── Border ── */
+  --border-default: #1e293b;
+  --border-light: rgba(255, 255, 255, 0.06);
+  --border-strong: #334155;
+
+  /* ── Focus ── */
+  --focus-ring: 0px 0px 0px 4px rgba(113, 131, 255, 0.32);
+
+  /* ── Glow (dark mode) — lebih kuat untuk efek neon ── */
+  --glow-primary: 0 0 20px rgba(113, 131, 255, 0.5);
+  --glow-primary-lg: 0 0 36px rgba(113, 131, 255, 0.6);
+  --glow-accent: 0 0 20px rgba(224, 118, 77, 0.45);
+  --glow-emerald: 0 0 20px rgba(84, 172, 183, 0.5);
+  --glow-error: 0 0 20px rgba(248, 113, 113, 0.45);
+  --glow-warning: 0 0 20px rgba(251, 191, 36, 0.45);
+}
+
+/* Glow utility classes */
+.glow-primary { box-shadow: var(--glow-primary); }
+.glow-primary-lg { box-shadow: var(--glow-primary-lg); }
+.glow-accent { box-shadow: var(--glow-accent); }
+.glow-emerald { box-shadow: var(--glow-emerald); }
+.glow-error { box-shadow: var(--glow-error); }
+.glow-warning { box-shadow: var(--glow-warning); }
+.hover-glow-primary { transition: box-shadow 0.25s ease; }
+.hover-glow-primary:hover { box-shadow: var(--glow-primary); }
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  body {
+    @apply relative font-normal font-outfit z-1 bg-gray-50;
+    color: var(--text-body);
+    background:
+      radial-gradient(circle at top left, rgba(237, 28, 36, 0.10), transparent 34rem),
+      radial-gradient(circle at top right, rgba(208, 96, 56, 0.06), transparent 30rem),
+      var(--surface-bg);
+  }
+  .dark body {
+    background:
+      radial-gradient(circle at top left, rgba(237, 28, 36, 0.12), transparent 34rem),
+      radial-gradient(circle at top right, rgba(208, 96, 56, 0.08), transparent 32rem),
+      var(--surface-bg);
+  }
+  ::selection {
+    background: rgba(237, 28, 36, 0.28);
+    color: #162326;
+  }
+}
+
+@utility menu-item {
+  @apply relative flex items-center w-full gap-3 px-3 py-2 font-medium rounded-lg text-theme-sm;
+}
+
+@utility menu-item-active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+
+  @variant dark {
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 12%,
+      transparent
+    );
+    color: var(--color-primary);
+  }
+}
+
+@utility menu-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100 group-hover:text-gray-700 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300;
+}
+
+@utility menu-item-icon {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400;
+}
+
+@utility menu-item-icon-active {
+  @apply text-brand-500 dark:text-brand-400;
+}
+
+@utility menu-item-icon-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility menu-item-arrow {
+  @apply relative;
+}
+
+@utility menu-item-arrow-active {
+  @apply rotate-180;
+  color: var(--color-primary);
+}
+
+@utility menu-item-arrow-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility menu-dropdown-item {
+  @apply relative flex items-center rounded-lg px-3 py-2.5 text-theme-sm font-medium;
+}
+
+@utility menu-dropdown-item-active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+
+  @variant dark {
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 12%,
+      transparent
+    );
+    color: var(--color-primary);
+  }
+}
+
+@utility menu-dropdown-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5;
+}
+
+@utility menu-dropdown-badge {
+  @apply block rounded-full px-2.5 py-0.5 text-xs font-medium uppercase text-brand-700 dark:text-brand-300;
+}
+
+@utility menu-dropdown-badge-active {
+  @apply bg-brand-100 dark:bg-brand-500/20;
+}
+
+@utility menu-dropdown-badge-inactive {
+  @apply bg-brand-50 group-hover:bg-brand-100 dark:bg-brand-500/15 dark:group-hover:bg-brand-500/20;
+}
+
+@utility no-scrollbar {
+  /* Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    @apply size-1.5;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply rounded-full;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 rounded-full dark:bg-gray-700;
+  }
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #344054;
+}
+
+
+
+@layer utilities {
+  /* For Remove Date Icon */
+  input[type="date"]::-webkit-inner-spin-button,
+  input[type="time"]::-webkit-inner-spin-button,
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+  }
+}
+
+/* third-party libraries CSS */
+.apexcharts-legend-text {
+  @apply text-gray-700! dark:text-gray-400!;
+}
+
+.apexcharts-text {
+  @apply fill-gray-700! dark:fill-gray-400!;
+}
+
+.apexcharts-tooltip.apexcharts-theme-light {
+  @apply gap-1 rounded-lg! border-gray-200! p-3 shadow-theme-sm! dark:border-gray-800! dark:bg-gray-900!;
+}
+
+.apexcharts-legend-text {
+  @apply pl-5! text-gray-700! dark:text-gray-400!;
+}
+.apexcharts-tooltip-series-group {
+  @apply p-0!;
+}
+.apexcharts-tooltip-y-group {
+  @apply p-0!;
+}
+.apexcharts-tooltip-title {
+  @apply mb-0! border-b-0! bg-transparent! p-0! text-[10px]! leading-4! text-gray-800! dark:text-white/90!;
+}
+.apexcharts-tooltip-text {
+  @apply text-theme-xs! text-gray-700! dark:text-white/90!;
+}
+.apexcharts-tooltip-text-y-value {
+  @apply font-medium!;
+}
+
+.apexcharts-gridline {
+  @apply stroke-gray-100! dark:stroke-gray-800!;
+}
+
+/* Toast slide-in animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+ * SIGNATURE EFFECTS — efek khas template
+ * ═══════════════════════════════════════════════════════════ */
+
+/* Shine/sheen sweep — efek kilau diagonal yang melintas */
+@keyframes sheen-sweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  animation: sheen-sweep 0.85s ease;
+}
+
+/* Gradient bergerak halus untuk surface premium */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* Pulse ring — untuk indikator live/active */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--pulse-color, rgba(16, 185, 129, 0.5)); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.pulse-live {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Float lembut untuk ikon/elemen hero */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float { animation: float-soft 3.5s ease-in-out infinite; }
+
+/* Pop-in untuk munculnya elemen */
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop-in { animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Dropdown-in: khusus panel dropdown/popover.
+   Opacity tidak mulai dari 0 penuh supaya panel tidak terlihat tembus
+   ke konten di belakangnya saat animasi berjalan. */
+@keyframes dropdown-in {
+  0% { opacity: 0.4; transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-dropdown { animation: dropdown-in 0.14s ease-out both; }
+
+
+/* Shimmer untuk skeleton premium (gerak gradient) */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Gradient teks — untuk angka KPI / heading spesial */
+.text-gradient-primary {
+  background: linear-gradient(120deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-emerald {
+  background: linear-gradient(120deg, var(--color-emerald), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Surface dengan gradient halus + border accent (kartu premium) */
+.surface-premium {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 5%, var(--surface-card)), var(--surface-card));
+}
+
+/* Ring gradient (border gradient) untuk highlight kartu/avatar */
+.ring-gradient {
+  position: relative;
+}
+.ring-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Popup muncul halus. Latar sengaja tanpa backdrop-blur: blur layar penuh
+   berat di GPU tablet/HP dan membuat buka popup terasa patah. */
+@keyframes modal-latar-masuk { from { opacity: 0; } }
+@keyframes modal-isi-masuk { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.modal-latar { animation: modal-latar-masuk 150ms ease-out; }
+.modal-isi { animation: modal-isi-masuk 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .modal-latar, .modal-isi { animation: none; }
+}

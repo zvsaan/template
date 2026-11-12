@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* Dark mode berbasis class `.dark` di <html> (di-toggle ThemeProvider). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   AURORA UI KIT — design tokens
+   Karakter: modern & premium. Primary biru elektrik (gradien ke indigo), aksen cyan,
+   kanvas biru-putih sangat lembut, kartu putih TANPA border dengan bayangan biru halus,
+   kontrol pill, sidebar gelap melayang. Semantic token (canvas/surface/line/fg)
+   berubah otomatis di dark mode: komponen cukup pakai `bg-surface`, `text-fg`, `border-line`.
+--------------------------------------------------------------------------- */
+:root {
+  --canvas: #f3f6ff;
+  --surface: #ffffff;
+  --surface-2: #f1f4fc;
+  --elevated: #ffffff;
+  --line: #e7ebf8;
+  --line-strong: #d3daf0;
+  --fg: #0f1730;
+  --fg-2: #4a5578;
+  --fg-3: #8b95b8;
+  --ring: #3b6cff;
+
+  --shadow-soft: 0 12px 40px -14px rgb(59 108 255 / 0.18), 0 2px 6px -2px rgb(15 23 48 / 0.05);
+  --shadow-card: 0 24px 60px -18px rgb(59 108 255 / 0.28);
+  --shadow-pop: 0 30px 80px -20px rgb(15 23 48 / 0.3);
+}
+
+.dark {
+  --canvas: #0a0f1f;
+  --surface: #121a30;
+  --surface-2: #182238;
+  --elevated: #1b2540;
+  --line: #243050;
+  --line-strong: #324066;
+  --fg: #eef2ff;
+  --fg-2: #aeb8d6;
+  --fg-3: #74809f;
+  --ring: #6f95ff;
+
+  --shadow-soft: 0 12px 40px -14px rgb(0 0 0 / 0.55);
+  --shadow-card: 0 24px 60px -18px rgb(59 108 255 / 0.25);
+  --shadow-pop: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand — biru elektrik */
+  --color-primary-25: #f5f8ff;
+  --color-primary-50: #ecf1ff;
+  --color-primary-100: #dbe5ff;
+  --color-primary-200: #bccdff;
+  --color-primary-300: #93adff;
+  --color-primary-400: #6f95ff;
+  --color-primary-500: #3b6cff;
+  --color-primary-600: #2a55e6;
+  --color-primary-700: #2143b8;
+  --color-primary-800: #1c378f;
+  --color-primary-900: #182d6e;
+  /* Indigo — pasangan gradien primary */
+  --color-indigo-500: #6a5cff;
+  --color-indigo-600: #5646e0;
+
+  /* Accent — cyan */
+  --color-accent-50: #ecfbff;
+  --color-accent-100: #d3f5ff;
+  --color-accent-200: #a6ebff;
+  --color-accent-300: #66dcff;
+  --color-accent-400: #22c8ff;
+  --color-accent-500: #06adf0;
+  --color-accent-600: #058ac2;
+
+  /* Status */
+  --color-success-50: #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-danger-50: #fff1f2;
+  --color-danger-100: #ffe4e6;
+  --color-danger-500: #f43f5e;
+  --color-danger-600: #e11d48;
+  --color-info-50: #f0f9ff;
+  --color-info-100: #e0f2fe;
+  --color-info-500: #0ea5e9;
+  --color-info-600: #0284c7;
+  --color-violet-100: #ede9fe;
+  --color-violet-500: #8b5cf6;
+  --color-pink-100: #fce7f3;
+  --color-pink-500: #ec4899;
+
+  /* Semantic (auto dark) */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-ring: var(--ring);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  --radius-card: 22px;
+  --radius-panel: 28px;
+}
+
+/* ---------------------------------------------------------------------------
+   SKALA TIPOGRAFI (wajib eksplisit di komponen, jangan mengandalkan default 16px):
+   - Judul halaman  : text-2xl / text-[28px]  font-extrabold
+   - Judul kartu    : text-base (16px)        font-semibold   (CardHeader, ComponentCard)
+   - Teks UI/body   : text-sm (14px)          font-medium/semibold untuk item interaktif
+   - Label form     : text-sm font-semibold ; hint/error text-xs
+   - Meta/caption   : text-xs (12px) ; micro text-[11px] ; eyebrow text-[10px] uppercase tracking-wider
+   - Angka besar    : text-3xl / text-[30px]  font-extrabold (StatCard)
+--------------------------------------------------------------------------- */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply text-fg font-sans antialiased;
+  background-color: var(--canvas);
+  /* Glow lembut di pojok — memberi kesan modern tanpa mengganggu konten */
+  background-image:
+    radial-gradient(900px 500px at -10% -10%, rgb(59 108 255 / 0.1), transparent 60%),
+    radial-gradient(700px 400px at 110% 0%, rgb(34 200 255 / 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+.dark body {
+  background-image:
+    radial-gradient(900px 500px at -10% -10%, rgb(59 108 255 / 0.16), transparent 60%),
+    radial-gradient(700px 400px at 110% 0%, rgb(106 92 255 / 0.12), transparent 60%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+/* Focus ring seragam untuk semua kontrol */
+@utility focus-ring {
+  @apply outline-none focus-visible:ring-4 focus-visible:ring-primary-500/20 focus-visible:border-primary-500;
+}
+
+/* Kartu dasar — putih tanpa border, bayangan biru halus */
+@utility card-base {
+  @apply bg-surface rounded-[var(--radius-card)] shadow-soft;
+}
+
+/* Gradien brand — dipakai tombol primary, ikon stat, item sidebar aktif */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-indigo-500) 100%);
+}
+@utility text-brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-primary-500), var(--color-indigo-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes fz-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-fade-up {
+  animation: fz-fade-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes fz-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-slide-in {
+  animation: fz-slide-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Sembunyikan batang scroll tapi tetap bisa di-scroll (sidebar, panel chat, dll) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes progress-stripes {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes progress-indeterminate {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 100%;
+  }
+}

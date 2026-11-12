@@ -1,0 +1,934 @@
+@import "tailwindcss";
+
+/* Dark mode di-trigger manual lewat class .dark di <html> (bukan cuma prefers-color-scheme),
+   di-toggle oleh PreferencesProvider — lihat src/components/providers/PreferencesProvider.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Affordance interaksi dibuat konsisten untuk komponen native maupun tombol custom.
+   Browser tidak selalu memberi pointer pada <button>, padahal seluruh kontrol aktif
+   perlu terasa dapat diklik. State nonaktif tetap dibedakan dengan not-allowed. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+summary,
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+:root {
+  /* Brand Colors */
+  --brand-blue-50: #eff6ff;
+  --brand-blue-100: #dbeafe;
+  --brand-blue-500: #2563eb;
+  --brand-blue-600: #0b4ecb;
+  --brand-blue-700: #0544cc;
+  --brand-blue-800: #1e3a8a;
+  
+  /* Status Indicator Colors */
+  --status-safe: #10b981;    /* Hijau - aman/lunas */
+  --status-info: #0284c7;    /* Biru - bulan depan/dicicil */
+  --status-warn: #f59e0b;    /* Kuning - bulan ini/dicicil */
+  --status-danger: #ef4444;  /* Merah - expired/belum bayar */
+  --status-claim: #8b5cf6;   /* Ungu - klaim belum diverifikasi */
+  --status-inactive: #64748b;/* Abu-abu - nonaktif */
+
+  /* ---- Skala warna aksen ----
+     Skala 50-950 gaya Tailwind, didaftarkan lewat @theme inline di bawah
+     sehingga otomatis membentuk SELURUH utility (bg-accent-600, text-accent-700,
+     border-accent-100, dan seterusnya) tanpa perlu didaftarkan satu per satu.
+
+     Bawaannya biru di :root, bisa ditimpa per-tema lewat [data-accent] pada
+     <html>. */
+  --accent-50: #eff6ff;
+  --accent-100: #dbeafe;
+  --accent-200: #bfdbfe;
+  --accent-300: #93c5fd;
+  --accent-400: #60a5fa;
+  --accent-500: #3b82f6;
+  --accent-600: #2563eb;
+  --accent-700: #1d4ed8;
+  --accent-800: #1e40af;
+  --accent-900: #1e3a8a;
+  --accent-950: #172554;
+  /* Trio kanal R,G,B — dipakai di dalam rgba(var(--accent-X-rgb), alpha) untuk
+     bayangan dan glow beropacity, sebab rgba() tidak bisa menerima var(#hex). */
+  --accent-500-rgb: 59, 130, 246;
+  --accent-600-rgb: 37, 99, 235;
+
+  --accent-electric: #38bdf8;
+
+  --accent-primary: var(--accent-700);
+  --accent-primary-hover: var(--accent-600);
+  --accent-highlight: var(--accent-400);
+
+  --background: #eef4fc;
+  --foreground: #0f172a;
+}
+
+[data-accent="indigo"] {
+  --accent-50: #eef2ff;
+  --accent-100: #e0e7ff;
+  --accent-200: #c7d2fe;
+  --accent-300: #a5b4fc;
+  --accent-400: #818cf8;
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-700: #4338ca;
+  --accent-800: #3730a3;
+  --accent-900: #312e81;
+  --accent-950: #1e1b4b;
+  --accent-500-rgb: 99, 102, 241;
+  --accent-600-rgb: 79, 70, 229;
+}
+
+[data-accent="teal"] {
+  --accent-50: #f0fdfa;
+  --accent-100: #ccfbf1;
+  --accent-200: #99f6e4;
+  --accent-300: #5eead4;
+  --accent-400: #2dd4bf;
+  --accent-500: #14b8a6;
+  --accent-600: #0d9488;
+  --accent-700: #0f766e;
+  --accent-800: #115e59;
+  --accent-900: #134e4a;
+  --accent-950: #042f2e;
+  --accent-500-rgb: 20, 184, 166;
+  --accent-600-rgb: 13, 148, 136;
+}
+
+[data-accent="slate"] {
+  --accent-50: #f8fafc;
+  --accent-100: #f1f5f9;
+  --accent-200: #e2e8f0;
+  --accent-300: #cbd5e1;
+  --accent-400: #94a3b8;
+  --accent-500: #64748b;
+  --accent-600: #475569;
+  --accent-700: #334155;
+  --accent-800: #1e293b;
+  --accent-900: #0f172a;
+  --accent-950: #020617;
+  --accent-500-rgb: 100, 116, 139;
+  --accent-600-rgb: 71, 85, 105;
+}
+
+.dark {
+  --background: #060b14;
+  --foreground: #f8fafc;
+
+  /* ---- Design token: "Premium Midnight SaaS + Subtle Electric Blue" ----
+     Dipakai CUMA di dark mode (didefinisikan di sini, bukan di :root), jadi
+     class dark:bg-surface dsb otomatis tidak pernah kepakai di light mode —
+     light mode aman by construction, bukan cuma "hati-hati". */
+  --surface: #0d1625;
+  --surface-hover: #111c2c;
+  --elevated: #121d30;
+  --table-header: #0f1826;
+  --sidebar-bg: #080e1a;
+  --topbar-bg: rgba(6, 11, 20, 0.85);
+  --field-bg: #0c1220;
+  --line: rgba(148, 163, 184, 0.12);
+  --line-strong: rgba(148, 163, 184, 0.18);
+  --hairline: rgba(148, 163, 184, 0.08);
+  --fg: #f8fafc;
+  --fg-secondary: #cbd5e1;
+  --fg-muted: #94a3b8;
+  --fg-disabled: #64748b;
+  --accent-primary: var(--accent-500);
+  --accent-primary-hover: var(--accent-600);
+  --accent-highlight: var(--accent-400);
+  --glow-soft: 0 0 18px rgba(var(--accent-500-rgb), 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-primary: var(--brand-blue-700);
+  --color-brand-dark: var(--brand-blue-800);
+
+  /* Skala aksen. Didaftarkan seluruhnya supaya kelas seperti bg-accent-50,
+     text-accent-600, dan border-accent-100 benar-benar ada. */
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  --color-accent-950: var(--accent-950);
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+
+  /* Token dark-mode yang paling sering dipakai — didaftarkan sebagai utility
+     class (dark:bg-surface, dark:text-fg-muted, dst). Token yang lebih jarang
+     dipakai (field-bg, hairline, topbar-bg) cukup direferensikan langsung lewat
+     arbitrary value dark:bg-[var(--field-bg)] di tempat pemakaiannya. */
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-elevated: var(--elevated);
+  --color-table-header: var(--table-header);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-accent-primary: var(--accent-primary);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-blue-500);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+/* Baseline halaman lama. PageContainer/PageHeader menangani halaman baru,
+   sementara aturan ini menjaga halaman contoh tetap punya ritme yang sama. */
+.app-shell-main > div {
+  width: 100%;
+}
+
+.app-shell-main h1 {
+  line-height: 1.2;
+}
+
+.app-shell-main code {
+  overflow-wrap: anywhere;
+}
+
+/* Custom Reusable Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(220, 230, 245, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 200, 230, 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 170, 210, 1);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.9);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 1);
+}
+
+/* ==========================================================================
+   REUSABLE GLASSMORPHIC DESIGN SYSTEM UTILITIES
+   ========================================================================== */
+
+/* Main Glossy Card Container (Login, Dialogs, Cards) */
+.glass-mockup-card,
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.28);
+}
+
+/* Semi-transparent Glossy Feature & Stats Cards */
+.glass-mockup-feature-card,
+.glass-feature-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-mockup-feature-card:hover,
+.glass-feature-card:hover {
+  transform: translateY(-1px);
+  background: #fff;
+  border-color: rgba(148, 163, 184, 0.65);
+  box-shadow: 0 14px 30px -18px rgba(15, 23, 42, 0.35);
+}
+
+/* Reusable Glass Panel Wrapper (Sections, Content Containers) */
+.glass-panel {
+  position: relative;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, 0.32);
+}
+
+/* Reusable Glass Modal / Overlay Container */
+.glass-modal {
+  position: relative;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 248, 255, 0.88) 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 35px 80px -15px rgba(15, 37, 85, 0.28),
+    0 0 40px rgba(255, 255, 255, 0.9) inset;
+}
+
+/* Reusable Glass Navigation Bar */
+.glass-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.8);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.glass-header-scrolled {
+  background: rgba(255, 255, 255, 0.985);
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.45);
+}
+
+.mobile-bottom-bar {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Lubang di atas bar mengikuti slot menu yang sedang aktif. Bar tetap satu bidang
+   penuh sampai tepi layar; yang bergerak hanya notch dan tombol aktifnya. */
+.mobile-bottom-bar--notched {
+  -webkit-mask-image: radial-gradient(circle 34px at var(--active-x) 0, transparent 97%, #000 100%);
+  mask-image: radial-gradient(circle 34px at var(--active-x) 0, transparent 97%, #000 100%);
+  transition: --active-x 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@property --active-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 10%;
+}
+
+.mobile-bottom-bar-indicator {
+  left: var(--active-x);
+  top: 0;
+  transform: translate(-50%, -42%);
+  transition: left 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-scroll {
+  scrollbar-width: none;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.auth-form-scroll {
+  scrollbar-width: none;
+}
+
+.auth-form-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal-menu-scroll {
+  scrollbar-width: none;
+}
+
+.horizontal-menu-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-list-scroll {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%);
+  padding-right: 32px;
+}
+
+.tab-list-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reusable Glass Dropdown Menu */
+.glass-dropdown {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 250, 255, 0.85) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 40px -10px rgba(15, 37, 85, 0.18);
+}
+
+/* App Background Mesh Gradient */
+.bg-app-mesh {
+  background-color: #eef4fc;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(219, 234, 254, 0.9) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(191, 219, 254, 0.75) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(238, 242, 255, 0.95) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(224, 231, 255, 0.8) 0px, transparent 50%);
+}
+
+/* ---- Dark mode: "Premium Midnight SaaS + Subtle Electric Blue" ----
+   2 tingkat elevasi solid pakai token dari .dark{} di atas: --surface buat
+   card/panel biasa, --elevated (sedikit lebih terang) buat modal/dropdown yang
+   "melayang" di atas konten. Border tipis netral (--line), TANPA colored glow
+   di card statis — glow neon disimpan cuma buat state aktif/interaktif
+   (Sidebar active item, Button primary, focus input, dst — diatur di
+   komponen masing-masing, bukan di sini). */
+.dark .glass-mockup-card,
+.dark .glass-card {
+  background: linear-gradient(180deg, var(--surface-hover) 0%, var(--surface) 14%);
+  border-width: 1px;
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.03) inset,
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 16px 40px -12px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(59, 130, 246, 0.08);
+}
+
+.dark .glass-mockup-feature-card,
+.dark .glass-feature-card {
+  background: linear-gradient(180deg, var(--surface-hover) 0%, var(--surface) 14%);
+  border-width: 1px;
+  border-color: var(--line);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.03) inset,
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 16px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+.dark .glass-mockup-feature-card:hover,
+.dark .glass-feature-card:hover {
+  background: linear-gradient(180deg, var(--surface-hover) 0%, var(--surface-hover) 100%);
+  border-color: var(--line-strong);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 18px 44px -12px rgba(0, 0, 0, 0.55);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(180deg, var(--surface-hover) 0%, var(--surface) 10%);
+  border-width: 1px;
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.03) inset,
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 20px 50px -15px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(59, 130, 246, 0.08);
+}
+
+.dark .glass-modal {
+  background: linear-gradient(180deg, var(--elevated) 0%, var(--surface) 20%);
+  border-width: 1px;
+  border-color: var(--line-strong);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 25px 60px -12px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.dark .glass-header {
+  background: var(--topbar-bg);
+  border-bottom-color: var(--line);
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .glass-header-scrolled,
+.dark .mobile-bottom-bar {
+  background: rgba(6, 11, 20, 0.97);
+}
+
+.dark .glass-dropdown {
+  background: linear-gradient(180deg, var(--elevated) 0%, var(--surface) 25%);
+  border-width: 1px;
+  border-color: var(--line-strong);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 20px 40px -10px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.dark .bg-app-mesh {
+  background:
+    radial-gradient(circle at 75% 12%, rgba(37, 99, 235, 0.08), transparent 32%),
+    radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.04), transparent 28%),
+    #060b14;
+}
+
+/* Smooth Subtle Animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Styling minimal buat konten RichTextEditor (Tiptap) — sengaja tidak pakai plugin
+   @tailwindcss/typography, cukup style manual buat heading/list/paragraf. */
+.rte-content p {
+  margin: 0.5em 0;
+}
+.rte-content h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0.75em 0 0.35em;
+}
+.rte-content h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0.65em 0 0.3em;
+}
+.rte-content ul,
+.rte-content ol {
+  padding-left: 1.4em;
+  margin: 0.5em 0;
+}
+.rte-content ul {
+  list-style: disc;
+}
+.rte-content ol {
+  list-style: decimal;
+}
+.rte-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* Halaman cetak invoice — sembunyikan chrome aplikasi (sidebar/header/bottom bar/footer),
+   sisakan cuma konten invoice-nya. */
+.print-only {
+  display: none;
+}
+@media print {
+  /* Dokumen dicetak di kertas A4 tegak, mengikuti bentuk invoice resmi perusahaan
+     yang selama ini dipakai. Sebelumnya A5 mendatar, dan invoice ekspor dengan
+     belasan baris barang tidak muat di sana. */
+  @page {
+    size: A4 portrait;
+    /* Margin dilepas ke dokumennya sendiri (px-14mm py-12mm). Kalau keduanya
+       memasang jarak tepi, hasilnya menumpuk dan isi dokumen menyempit. Dengan
+       begini bentuk di pratinjau dan hasil cetak benar-benar sama. */
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .print-exact-color {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-only {
+    display: block !important;
+    /* space-y-6 di kontainer induk masih narget elemen ini (selector-nya cuma cek atribut
+       [hidden], bukan display:none dari elemen no-print di sebelumnya) — tanpa dinolkan,
+       margin-top 1.5rem "siluman" ini bisa bikin konten kelebihan tinggi 1 halaman A5 dan
+       nyisain 1 halaman terakhir kosong waktu print. */
+    margin: 0 !important;
+  }
+  .print-document {
+    width: 100%;
+    font-size: 11px;
+    /* Sengaja TIDAK memakai break-inside: avoid. Invoice ekspor bisa memuat
+       puluhan baris barang; memaksanya tetap satu halaman justru membuat isinya
+       terpotong. Biarkan mengalir ke halaman berikutnya. */
+  }
+  /* Baris tabel jangan terbelah di tengah saat berpindah halaman. */
+  .print-document tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .print-document thead {
+    display: table-header-group;
+  }
+  /* Sisa layout aplikasi (padding buat sidebar/header, max-width konten, min-height layar
+     penuh) tetap kepakai walau sidebar/header-nya sendiri sudah disembunyikan .no-print —
+     class-class ini bukan bagian dari elemen yang disembunyikan, jadi harus dinolkan manual
+     di sini. Tanpa ini, nota kepencet ke kanan-bawah + kepotong 2 halaman waktu print. */
+  .app-shell {
+    display: block !important;
+    min-height: 0 !important;
+  }
+  .app-shell-content {
+    padding-left: 0 !important;
+    display: block !important;
+  }
+  .app-shell-main {
+    padding: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  .bg-app-mesh {
+    background: white !important;
+  }
+}
+
+@media print {
+  /* Saat dokumen cetak dirender lewat portal di luar .app-shell (lihat
+     PrintableDocument), seluruh isi aplikasi disembunyikan supaya yang keluar
+     hanya notanya. Tanpa ini, halaman modul ikut tercetak di halaman pertama. */
+  body:has(.print-doc-portal) .app-shell {
+    display: none !important;
+  }
+  .print-doc-portal {
+    width: 100%;
+  }
+}
+
+/* Dua ukuran kertas tetap untuk menu transaksi (docs/aturan-menu-transaksi.md §5.2).
+   Keduanya memakai NAMED PAGE, bukan @page bawaan: invoice penjualan sudah lebih
+   dulu memakai @page bawaan A4 tegak, dan mengubahnya akan diam-diam mengubah
+   ukuran kertas dokumen yang sudah dipakai sehari-hari. Dengan nama sendiri,
+   nota dan laporan A4 bisa hidup berdampingan di aplikasi yang sama.
+
+   Nota memakai SEPARUH F4 (215 × 330 mm dibelah dua) sesuai notulen 10 September
+   — kertas yang dipakai kantor sehari-hari. Dulu A5 mendatar (210 × 148 mm).
+   Ukurannya ditulis dalam milimeter karena F4 tidak punya nama baku di CSS;
+   "Simpan sebagai PDF" di dialog cetak ikut memakai ukuran ini. */
+@page nota-f4-setengah {
+  size: 215mm 165mm;
+  margin: 5mm;
+  /* Nomor halaman (notulen 24 Sept: "Hal x dari y"). Kotak margin @page
+     didukung Chromium 131+, baik dialog cetak peramban maupun PDF Puppeteer
+     (@sparticuz/chromium 152). Ditaruh di margin, jadi isi nota tidak bergeser. */
+  @bottom-right {
+    content: "Hal " counter(page) " dari " counter(pages);
+    font-size: 7px;
+    color: #64748b;
+    font-family: Arial, sans-serif;
+  }
+}
+
+/* Lembar nota F4 dibagi 2 mendatar — komponen LembarNota. Margin halaman 0:
+   jaraknya ada di dalam lembar (padding 5mm), supaya ukuran lembar di layar
+   dan di kertas persis sama dan pembagian barisnya cocok. Nomor halaman
+   ditulis lembarnya sendiri ("Hal x dari y"). */
+@page nota-lembar {
+  size: 215mm 165mm;
+  margin: 0;
+}
+/* Pilihan kertas penuh di popup cetak (19 Okt 2026). Isi lembarnya sama;
+   yang berubah ukuran lembar & ruang isinya, jadi muat lebih banyak baris. */
+@page nota-lembar-f4 {
+  size: 215mm 330mm;
+  margin: 0;
+}
+@page nota-lembar-a4 {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+.lembar-nota {
+  width: 215mm;
+  height: 165mm;
+  padding: 5mm 5mm 7mm;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  color: #1e293b;
+  font-size: 10.5px;
+}
+/* Tinggi yang boleh diisi di dalam lembar (165 - 5 - 7 mm). */
+.lembar-nota-ruang {
+  height: 153mm;
+  position: absolute;
+  visibility: hidden;
+}
+.lembar-nota--f4 {
+  height: 330mm;
+}
+.lembar-nota--f4 > .lembar-nota-ruang {
+  height: 318mm;
+}
+.lembar-nota--a4 {
+  width: 210mm;
+  height: 297mm;
+}
+.lembar-nota--a4 > .lembar-nota-ruang {
+  height: 285mm;
+}
+.lembar-nota-ukur {
+  position: absolute !important;
+  left: -10000px;
+  top: 0;
+  height: auto !important;
+  overflow: visible !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+.lembar-nota-hal {
+  position: absolute;
+  right: 5mm;
+  bottom: 2.5mm;
+  font-size: 7px;
+  color: #64748b;
+}
+
+@media screen {
+  .lembar-nota-wadah {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .lembar-nota:not(.lembar-nota-ukur) {
+    flex-shrink: 0;
+    margin-inline: auto;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+  }
+}
+
+@media print {
+  .lembar-nota:not(.lembar-nota-ukur) {
+    page: nota-lembar;
+    break-after: page;
+    page-break-after: always;
+  }
+  .lembar-nota.lembar-nota--f4:not(.lembar-nota-ukur) {
+    page: nota-lembar-f4;
+  }
+  .lembar-nota.lembar-nota--a4:not(.lembar-nota-ukur) {
+    page: nota-lembar-a4;
+  }
+  .lembar-nota:not(.lembar-nota-ukur):last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .lembar-nota-ukur {
+    display: none !important;
+  }
+}
+
+/* Lembar A4 tegak — komponen LembarA4 (dokumen Ekspor & Mitra). Sama dengan
+   lembar nota: margin halaman 0, jaraknya di dalam lembar, nomor halaman
+   ditulis lembarnya sendiri. */
+@page lembar-a4 {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.lembar-a4 {
+  width: 210mm;
+  height: 297mm;
+  padding: 10mm 10mm 12mm;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  color: #1e293b;
+  font-size: 11px;
+}
+/* Tinggi yang boleh diisi (297 - 10 - 12 mm). */
+.lembar-a4-ruang {
+  height: 275mm;
+  position: absolute;
+  visibility: hidden;
+}
+.lembar-a4-ukur {
+  position: absolute !important;
+  left: -10000px;
+  top: 0;
+  height: auto !important;
+  overflow: visible !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+.lembar-a4-hal {
+  position: absolute;
+  right: 10mm;
+  bottom: 5mm;
+  font-size: 8px;
+  color: #64748b;
+}
+
+@media screen {
+  .lembar-a4-hasil {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .lembar-a4:not(.lembar-a4-ukur) {
+    margin-inline: auto;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+  }
+}
+
+@media print {
+  .lembar-a4:not(.lembar-a4-ukur) {
+    page: lembar-a4;
+    break-after: page;
+    page-break-after: always;
+  }
+  .lembar-a4:not(.lembar-a4-ukur):last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .lembar-a4-ukur {
+    display: none !important;
+  }
+}
+
+@page report-a4 {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+/* Laporan bernomor halaman — kembaran report-a4 dengan "Hal x dari y" di kaki.
+   Halaman TERPISAH dari report-a4 supaya dokumen yang sudah punya nomor
+   halaman sendiri tidak bernomor dobel. */
+@page report-a4-bernomor {
+  size: A4 portrait;
+  margin: 10mm;
+  @bottom-right {
+    content: "Hal " counter(page) " dari " counter(pages);
+    font-size: 8px;
+    color: #64748b;
+    font-family: Arial, sans-serif;
+  }
+}
+
+/* Laporan lebar (mis. Laporan Shipment) — A4 melintang, bernomor halaman. */
+@page report-a4-melintang {
+  size: A4 landscape;
+  margin: 10mm;
+  @bottom-right {
+    content: "Hal " counter(page) " dari " counter(pages);
+    font-size: 8px;
+    color: #64748b;
+    font-family: Arial, sans-serif;
+  }
+}
+
+@media print {
+  /* Nota bukti kas — satu dokumen, dijaga tidak terpotong ke halaman kedua. */
+  .print-nota {
+    page: nota-f4-setengah;
+    font-size: 10.5px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Laporan rekap — banyak baris, memang boleh mengalir ke halaman berikutnya. */
+  .print-report-a4 {
+    page: report-a4;
+    font-size: 11px;
+  }
+  /* Dipasang BERSAMA .print-report-a4 di laporan non-Ekspor; ditulis sesudahnya
+     supaya halaman bernomor yang menang. */
+  .print-report-a4.print-hal-bernomor {
+    page: report-a4-bernomor;
+  }
+  .print-report-a4.print-melintang {
+    page: report-a4-melintang;
+  }
+
+  /* --- Perilaku pindah halaman dokumen ekspor ---------------------------
+     Sebuah blok Sub Order (Packing List) atau Kategori (Summary by Category)
+     TIDAK boleh terbelah dua halaman: kalau sisa ruang di halaman berjalan
+     tidak cukup, seluruh bloknya didorong utuh ke halaman berikutnya.
+
+     `page-break-inside` yang lama ikut ditulis berdampingan dengan
+     `break-inside` yang baru — Chromium yang dipakai mencetak PDF masih
+     menghormati keduanya, dan menulis satu saja pernah membuat aturannya
+     diam-diam diabaikan.
+
+     BATASNYA: blok yang sendirian sudah lebih tinggi daripada satu halaman
+     tetap harus terpotong — tidak ada halaman yang cukup menampungnya. */
+  .print-blok-utuh {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Kepala tabel diulang di tiap halaman, kakinya menempel di bawah. Tanpa ini
+     halaman kedua dan seterusnya berisi angka tanpa keterangan kolom. */
+  .print-report-a4 thead { display: table-header-group; }
+  .print-report-a4 tfoot { display: table-footer-group; }
+
+  /* Satu baris barang tidak pernah terbelah di tengah tulisan. */
+  .print-report-a4 tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* `overflow: hidden` dipakai di layar untuk membulatkan sudut kotak tabel —
+     tanpa itu kepala tabel yang berlatar biru menyembul keluar dari sudutnya.
+     Di atas kertas efeknya berbahaya: Chromium MEMOTONG isi yang melewati
+     batas halaman alih-alih mengalirkannya, sehingga baris-baris terakhir bisa
+     hilang tanpa bekas. Jadi khusus saat mencetak, pengguntingan itu dimatikan. */
+  .print-kotak-tabel {
+    overflow: visible !important;
+  }
+}

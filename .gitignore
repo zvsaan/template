@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+.vercel/
+.env*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.tsbuildinfo

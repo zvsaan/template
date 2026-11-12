@@ -1,0 +1,54 @@
+[
+  {
+    "id": "zenith",
+    "name": "Zenith",
+    "category": "Dashboard",
+    "tagline": "Produktivitas tanpa mouse.",
+    "description": "Monorepo Next.js + NestJS dengan pintasan papan ketik di setiap halaman, tabel lengkap, dan menu berbasis izin.",
+    "image": "/images/zenith.webp",
+    "livePreview": "https://zenith7smarts.vercel.app",
+    "github": "https://github.com/programmerseven17-ship-it/Zenith",
+    "tags": ["Next.js", "NestJS", "Monorepo"],
+    "pages": 46,
+    "accent": "#3b6cff"
+  },
+  {
+    "id": "kinara",
+    "name": "Kinara",
+    "category": "Dashboard",
+    "tagline": "ERP & sales dalam satu layar.",
+    "description": "Point of Sale, invoice siap cetak, inventori, pelanggan, dan kanban — dengan data yang saling terhubung.",
+    "image": "/images/kinara.webp",
+    "livePreview": "https://kinara7smarts.vercel.app",
+    "github": "https://github.com/programmerseven17-ship-it/Kinara",
+    "tags": ["Next.js", "POS", "ERP"],
+    "pages": 59,
+    "accent": "#ff3b45"
+  },
+  {
+    "id": "nautica",
+    "name": "Nautica",
+    "category": "Dashboard",
+    "tagline": "Premium, gelap, dan tenang.",
+    "description": "Sidebar navy melayang, 28 halaman UI elements lengkap dengan kode & props, command palette, dan dark mode tanpa kedip.",
+    "image": "/images/nautica.webp",
+    "livePreview": "https://neutica7smarts.vercel.app/",
+    "github": "https://github.com/programmerseven17-ship-it/Neutica",
+    "tags": ["Next.js", "Recharts", "Dark mode"],
+    "pages": 27,
+    "accent": "#8b95ff"
+  },
+  {
+    "id": "tailadmin",
+    "name": "TailAdmin",
+    "category": "Referensi",
+    "tagline": "Fondasi struktur menu.",
+    "description": "Template admin open-source yang menjadi acuan struktur menu dan halaman seluruh koleksi ini.",
+    "image": "/images/tailadmin.webp",
+    "livePreview": "https://tailadmin7smarts.vercel.app",
+    "github": "https://github.com/programmerseven17-ship-it/Tailadmin",
+    "tags": ["Next.js", "Tailwind", "Open source"],
+    "pages": 30,
+    "accent": "#5b7cff"
+  }
+]
